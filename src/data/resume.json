@@ -2,7 +2,7 @@
   "name": "Arjun Chavan",
   "links": [
     "akchavan@umich.edu",
-    "linkedin.com/in/arjun-chavan",
+    "linkedin.com/in/arjun-chavan-3389b024b",
     "github.com/ArjunChavan2",
     "leetcode.com/u/arjunicus"
   ],
@@ -12,7 +12,7 @@
     "date": "Expected Dec 2027",
     "degree": "Bachelor of Engineering in Computer Science",
     "courseworkLabel": "Relevant Coursework: ",
-    "coursework": "Data Structures and Algorithms, Computer Vision, Computer Architecture, Applied Linear Algebra, Discrete Mathematics; Machine Learning, Embedded Systems, and Autonomous Robotics (In Progress)"
+    "coursework": "Machine Learning, Embedded Systems, and Autonomous Robotics (In Progress); Data Structures and Algorithms, Computer Vision, Computer Architecture, Applied Linear Algebra, Discrete Mathematics"
   },
   "skills": [
     {
@@ -56,8 +56,7 @@
       "items": [
         "OpenCV",
         "PyTorch",
-        "TensorFlow",
-        "Prompt Engineering"
+        "TensorFlow"
       ]
     },
     {
@@ -79,11 +78,12 @@
       "org": "Altheros Capital, Ann Arbor, MI",
       "date": "May 2026 – Oct 2026",
       "bullets": [
-        "Co-led a 10-engineer fullstack team on Midwest Health, a healthcare patient-scheduling platform for an Altheros Capital portfolio company, planning sprints",
-        "Reviewed pull requests and held merge authority for the team, gating all changes before production deployment",
-        "Presented monthly product demos to a 60-person audience including an Altheros Capital partner",
-        "Scoped a two-week MVP timeline and two-developer staffing plan for Nerd Perfect Media, recommendation adopted",
-        "Led a schema audit, facilitating cross-team discussion to align frontend and backend on a shared data format"
+        "Co-led 10 engineers on Midwest Health, a healthcare patient-scheduling platform for an Altheros portfolio company",
+        "Co-wrote the Midwest Health PRD, timeline, staffing plan and deployment runbook; recommendation adopted",
+        "Reviewed pull requests and held merge authority for Midwest Health, gating all changes before production deployment",
+        "Coordinated fall semester intern hiring and onboarding for the Midwest Health engineering team",
+        "Presented monthly Midwest Health product demos to a 60-person audience including leadership",
+        "Independently explored a RAG evaluation for another portfolio company building an AI personal therapist"
       ],
       "bulletSkills": [
         [
@@ -93,22 +93,31 @@
           "Healthcare"
         ],
         [
+          "Project Scoping",
+          "Stakeholder Communication",
+          "Team Leadership",
+          "Deployment",
+          "CI/CD",
+          "Healthcare"
+        ],
+        [
           "Code Review",
           "Team Leadership",
           "Deployment"
         ],
         [
-          "Stakeholder Communication",
-          "Technical Demos"
+          "Team Leadership",
+          "Mentoring"
         ],
         [
-          "Project Scoping",
-          "Team Leadership"
+          "Stakeholder Communication",
+          "Technical Demos",
+          "Healthcare"
         ],
         [
-          "Project Scoping",
-          "Stakeholder Communication",
-          "REST APIs"
+          "RAG",
+          "LLM Integration",
+          "Model Evaluation"
         ]
       ],
       "skills": [
@@ -116,23 +125,26 @@
         "Sprint Planning",
         "Agile",
         "Healthcare",
-        "Code Review",
-        "Deployment",
-        "Stakeholder Communication",
-        "Technical Demos",
         "Project Scoping",
-        "REST APIs"
+        "Stakeholder Communication",
+        "Deployment",
+        "CI/CD",
+        "Code Review",
+        "Mentoring",
+        "Technical Demos",
+        "RAG",
+        "LLM Integration",
+        "Model Evaluation"
       ]
     },
     {
       "title": "Full Stack Developer Intern",
       "org": "Altheros Capital, Ann Arbor, MI",
-      "date": "Feb 2026 – Aug 2026",
+      "date": "Feb 2026 – May 2026",
       "bullets": [
         "Shipped React landing pages and UI components for Midwest Health and Nerd Perfect Media from Figma designs",
         "Collaborated in Agile and Scrum sprint planning, translating user stories into actionable UI tasks",
-        "Migrated build tooling from deprecated react-scripts to Vite, restoring CI pipeline stability",
-        "Authored the team deployment runbook covering release packaging, secure upload, and rollback procedures"
+        "Migrated build tooling from deprecated react-scripts to Vite, cutting CI failure rate from 30% to 0% and reducing mean time to detect new issues from 3–4 days to 3 hours"
       ],
       "bulletSkills": [
         [
@@ -153,10 +165,6 @@
           "Build Tooling",
           "CI/CD",
           "React"
-        ],
-        [
-          "Deployment",
-          "CI/CD"
         ]
       ],
       "skills": [
@@ -170,8 +178,7 @@
         "Sprint Planning",
         "Vite",
         "Build Tooling",
-        "CI/CD",
-        "Deployment"
+        "CI/CD"
       ]
     },
     {
@@ -249,20 +256,95 @@
   ],
   "projects": [
     {
-      "title": "A* Path Planner and Robotics Runtime",
-      "org": "Python, TCP, JSON, EECS 367",
-      "date": "Sept 2026",
+      "title": "Dog-Breed Classification with Transfer Learning and LoRA",
+      "org": "Python, PyTorch, EECS 445",
+      "date": "Nov 2026",
       "bullets": [
-        "Recreated ROS publish and subscribe semantics without ROS libraries, serving clients over a TCP and JSON gateway",
-        "Planned optimal 4-connected paths with A* over occupancy grids, backed by a hand-written binary min-heap",
-        "Scored 100% on a black-box autograder validating paths against unseen staff-authored grading maps"
+        "Found a timestamp shortcut with sparse autoencoder latents, masking it to raise test AUROC from 0.707 to 0.847",
+        "Transferred 8-breed pretrained features, lifting test AUROC from 0.707 to 0.829 with 66 trainable parameters",
+        "Ran 16 logged experiments with seed-noise estimates, reaching 0.918 validation AUROC via checkpoint averaging"
       ],
       "bulletSkills": [
         [
-          "Python",
-          "Systems Programming",
-          "Networking"
+          "Model Interpretability",
+          "Computer Vision",
+          "Data Validation"
         ],
+        [
+          "Transfer Learning",
+          "PyTorch",
+          "Model Evaluation"
+        ],
+        [
+          "Experiment Design",
+          "Model Evaluation",
+          "Cross-Validation"
+        ]
+      ],
+      "skills": [
+        "Model Interpretability",
+        "Computer Vision",
+        "Data Validation",
+        "Transfer Learning",
+        "PyTorch",
+        "Model Evaluation",
+        "Experiment Design",
+        "Cross-Validation"
+      ],
+      "onResume": true
+    },
+    {
+      "title": "StudySuite, AI Study System",
+      "org": "Python, FastAPI, React, Ollama, Claude",
+      "date": "Oct 2026 – Present",
+      "bullets": [
+        "Designed a multi-course study system: Ollama answers from cited sources, Claude generates and verifies questions",
+        "Directed an ingestion pipeline that sends formula and table pages to Claude vision with checked transcriptions",
+        "Used it in EECS 373, embedded systems: exam score rose 15 points from midterm (without it) to final (with it)"
+      ],
+      "bulletSkills": [
+        [
+          "LLM Integration",
+          "RAG",
+          "Software Architecture",
+          "Python"
+        ],
+        [
+          "Computer Vision",
+          "Data Pipelines",
+          "LLM Integration",
+          "Data Validation"
+        ],
+        [
+          "Research",
+          "Education",
+          "Model Evaluation"
+        ]
+      ],
+      "skills": [
+        "LLM Integration",
+        "RAG",
+        "Software Architecture",
+        "Python",
+        "Computer Vision",
+        "Data Pipelines",
+        "Data Validation",
+        "Research",
+        "Education",
+        "Model Evaluation"
+      ],
+      "onResume": true
+    },
+    {
+      "title": "A* Path Planning and MBot Navigation",
+      "org": "Python, MBot, SLAM, EECS 367",
+      "date": "Sept 2026 – Dec 2026",
+      "bullets": [
+        "Scored 100% on the autograder with A* over occupancy grids, backed by a hand-written binary min-heap",
+        "Built a behavior-tree navigator that replans around obstacles missing from the SLAM map, offsetting wheel drift",
+        "Demo video: robot finds a path, meets a new obstacle on a second run and replans to the same goal"
+      ],
+      "bulletSkills": [
         [
           "Python",
           "Pathfinding",
@@ -271,16 +353,24 @@
         ],
         [
           "Python",
-          "Pathfinding"
+          "Pathfinding",
+          "SLAM",
+          "Autonomous Navigation",
+          "Robotics"
+        ],
+        [
+          "Python",
+          "Robotics",
+          "Autonomous Navigation"
         ]
       ],
       "skills": [
         "Python",
-        "Systems Programming",
-        "Networking",
         "Pathfinding",
         "Data Structures",
-        "Autonomous Navigation"
+        "Autonomous Navigation",
+        "SLAM",
+        "Robotics"
       ],
       "onResume": true
     },
@@ -324,13 +414,58 @@
       "onResume": false
     },
     {
-      "title": "Forward Kinematics for URDF Robots",
+      "title": "Bike 2 The Future, Smart Bike Safety System",
+      "org": "C, XMC4700, 4-Person Team, EECS 373 Final Project",
+      "date": "Oct 2026 – Dec 2026",
+      "bullets": [
+        "Presented a 4-person smart bike with LiDAR rear detection, a touchscreen and automatic lights at the EECS 373 expo",
+        "Decoded a 2500 PPR steering encoder via POSIF0 and CCU40 quadrature counting at 0.036° per count",
+        "Wrote turn-signal logic with encoder self-cancel and a 15 s timeout, plus a bit-banged WS2812 LED ring driver",
+        "Wrote a bit-banged XPT2046 touch driver and UI, extending the wireless packet to 14 bytes to control rear rings"
+      ],
+      "bulletSkills": [
+        [
+          "Embedded Firmware",
+          "Sensor Processing",
+          "Technical Demos"
+        ],
+        [
+          "C",
+          "Sensor Processing",
+          "Motion Control",
+          "Embedded Firmware"
+        ],
+        [
+          "C",
+          "Embedded Firmware",
+          "State Machines"
+        ],
+        [
+          "C",
+          "Embedded Firmware",
+          "Protocol Design"
+        ]
+      ],
+      "skills": [
+        "Embedded Firmware",
+        "Sensor Processing",
+        "Technical Demos",
+        "C",
+        "Motion Control",
+        "State Machines",
+        "Protocol Design"
+      ],
+      "onResume": true
+    },
+    {
+      "title": "Forward and Inverse Kinematics for URDF Robots",
       "org": "Python, TCP, JSON, EECS 367",
-      "date": "Oct 2026",
+      "date": "Oct 2026 – Nov 2026",
       "bullets": [
         "Wrote a URDF parser and forward-kinematics solver from scratch, composing joint transforms into link poses",
-        "Published link transforms at 10 Hz over a TCP and JSON pub/sub gateway, rejecting malformed robot descriptions safely",
-        "Verified with 116 unit and wire-level tests, and hand-choreographed a dual-arm demo robot dance in the live viewer"
+        "Implemented Jacobian inverse kinematics with transpose and pseudoinverse steps, clamped to joint limits",
+        "Scored 100% on both autograders, verifying forward kinematics with 116 unit and wire-level tests",
+        "Published link transforms at 10 Hz over a TCP and JSON pub/sub gateway, rejecting malformed robot descriptions safely"
       ],
       "bulletSkills": [
         [
@@ -341,12 +476,18 @@
         ],
         [
           "Python",
-          "Systems Programming",
-          "Networking"
+          "Kinematics",
+          "Robotics",
+          "Linear Algebra"
         ],
         [
           "Python",
           "Testing"
+        ],
+        [
+          "Python",
+          "Systems Programming",
+          "Networking"
         ]
       ],
       "skills": [
@@ -354,11 +495,11 @@
         "Kinematics",
         "Robotics",
         "Linear Algebra",
+        "Testing",
         "Systems Programming",
-        "Networking",
-        "Testing"
+        "Networking"
       ],
-      "onResume": true
+      "onResume": false
     },
     {
       "title": "Endless Runner Mod for a Claude Code Plugin",
@@ -443,7 +584,7 @@
         "Cross-Validation",
         "Model Evaluation"
       ],
-      "onResume": true
+      "onResume": false
     },
     {
       "title": "BillLess, AI Medical Bill Auditor",
@@ -519,7 +660,7 @@
         "Stakeholder Communication",
         "Technical Demos"
       ],
-      "onResume": true
+      "onResume": false
     },
     {
       "title": "Underwater Inspection ROV",

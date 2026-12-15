@@ -3,3 +3,7 @@ node_modules/
 dist/
 .DS_Store
 .playwright-mcp/
+
+# Local agent instructions, not part of the site
+CLAUDE.md
+design_choices.md

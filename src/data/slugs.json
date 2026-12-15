@@ -1,6 +1,6 @@
 {
-  "A* Path Planner and Robotics Runtime": "astar-path-planner",
-  "Forward Kinematics for URDF Robots": "forward-kinematics",
+  "A* Path Planning and MBot Navigation": "astar-path-planner",
+  "Forward and Inverse Kinematics for URDF Robots": "forward-kinematics",
   "Underwater Inspection ROV": "underwater-rov",
   "Gamified Financial Dashboard": "financial-dashboard",
   "ICU Mortality Prediction": "icu-mortality-prediction",

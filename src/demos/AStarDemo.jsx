@@ -241,6 +241,7 @@ export default function AStarDemo() {
   return (
     <div className="demo">
       <div className="demo-toolbar">
+        <div className="demo-opts">
         <div className="segmented" role="group" aria-label="Map">
           {Object.entries(PRESETS).map(([key, p]) => (
             <button key={key} className={preset === key ? 'active' : ''} onClick={() => loadPreset(key)}>
@@ -254,6 +255,13 @@ export default function AStarDemo() {
               {label}
             </button>
           ))}
+        </div>
+        </div>
+        <div className="demo-actions">
+          <button className="btn btn-primary" onClick={run} disabled={running}>
+            {running ? 'Searching…' : `Run ${algo === 'astar' ? 'A*' : 'Dijkstra'}`}
+          </button>
+          <button className="btn btn-secondary" onClick={clearRun}>Clear</button>
         </div>
       </div>
 
@@ -270,10 +278,6 @@ export default function AStarDemo() {
       </div>
 
       <div className="demo-controls">
-        <button className="btn btn-primary" onClick={run} disabled={running}>
-          {running ? 'Searching…' : `Run ${algo === 'astar' ? 'A*' : 'Dijkstra'}`}
-        </button>
-        <button className="btn btn-secondary" onClick={clearRun}>Clear</button>
         <label className="speed">
           Speed
           <input type="range" min="1" max="12" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} />
@@ -287,7 +291,7 @@ export default function AStarDemo() {
         </ul>
       </div>
 
-      <dl className="demo-stats">
+      <dl className="demo-readout">
         <div>
           <dt>Nodes expanded</dt>
           <dd>{stats ? stats.expanded.toLocaleString() : '—'}</dd>
