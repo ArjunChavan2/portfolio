@@ -9,16 +9,15 @@ import {
 import { movableJoints, parseUrdf } from './fkUrdf';
 import { drawRobot } from './fkRender';
 import { OUTFITS } from './fkOutfits';
-import ReferenceVideo from './ReferenceVideo';
 
 const CHOREOS = {
   orangeJustice: {
     label: 'Orange Justice',
     table: orangeJusticeTable,
     outfit: 'tee',
-    // The robot at 3x keeps time with the clip at its own 1x, so that is the default.
+    // The robot at 3x is the default speed.
     speed: 3,
-    reference: { id: '-3NOJklp56U', title: 'Orange Justice', credit: 'Gamerish', rate: 1 / 3 },
+    reference: { id: '-3NOJklp56U', title: 'Orange Justice', credit: 'Gamerish' },
   },
   scuba: {
     label: 'Scuba',
@@ -87,7 +86,6 @@ export default function FkDemo() {
 
   const table = CHOREOS[choreo].table;
   const reference = CHOREOS[choreo].reference;
-  const [resetKey, setResetKey] = useState(0);
   const stateByName = useMemo(() => {
     const map = new Map();
     for (const s of table.states) map.set(s.name, s);
@@ -124,7 +122,6 @@ export default function FkDemo() {
     s.manual = false;
     s.elapsed = 0;
     setPlaying(false);
-    setResetKey((k) => k + 1);
     dirty.current = true;
   }, [table]);
 
@@ -201,9 +198,7 @@ export default function FkDemo() {
     return () => cancelAnimationFrame(frame.current);
   }, [robot, render, step, table]);
 
-  // Size the canvas to its container, and redraw when the colour scheme flips. Beside a
-  // reference clip the canvas fills the panel's height; on its own it sets its own height.
-  const hasRef = Boolean(reference);
+  // Size the canvas to its container, and redraw when the colour scheme flips.
   useEffect(() => {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
@@ -211,9 +206,7 @@ export default function FkDemo() {
     const resize = () => {
       const dpr = window.devicePixelRatio || 1;
       const width = Math.max(240, Math.floor(wrap.clientWidth));
-      const height = hasRef
-        ? Math.max(260, Math.floor(wrap.clientHeight))
-        : Math.round(Math.min(560, Math.max(320, width * 0.6)));
+      const height = Math.round(Math.min(560, Math.max(320, width * 0.6)));
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`;
@@ -230,7 +223,7 @@ export default function FkDemo() {
     // The whole demo, not just the canvas: the sliders below it read the same flag.
     io.observe(wrap.closest('.demo'));
     return () => { ro.disconnect(); io.disconnect(); mq.removeEventListener('change', repaint); };
-  }, [hasRef]);
+  }, []);
 
   const drag = useRef(null);
   const onPointerDown = (e) => {
@@ -269,10 +262,7 @@ export default function FkDemo() {
   return (
     <div className="demo">
       <div className="demo-toolbar">
-        <div className="demo-controls" style={{ marginTop: 0 }}>
-          <button type="button" className="btn btn-primary" onClick={() => setPlaying((p) => !p)}>
-            {playing ? 'Pause' : 'Play'}
-          </button>
+        <div className="demo-opts">
           <label>
             Choreography
             <select
@@ -291,71 +281,59 @@ export default function FkDemo() {
             <span className="demo-value">{speed}×</span>
           </label>
         </div>
-        <div className="demo-controls" style={{ marginTop: 0 }}>
-          <label>
-            Zoom
-            <input
-              type="range" min="1.3" max="4" step="0.1" value={distance}
-              onChange={(e) => setDistance(Number(e.target.value))}
-            />
-          </label>
-          <label>
-            <input type="checkbox" checked={showFrames} onChange={(e) => setShowFrames(e.target.checked)} />
-            Link frames
-          </label>
-          <button type="button" className="btn" onClick={reset}>Reset</button>
+        <div className="demo-actions">
+          <button type="button" className="btn btn-primary" onClick={() => setPlaying((p) => !p)}>
+            {playing ? 'Pause' : 'Play'}
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={reset}>Reset</button>
         </div>
       </div>
 
-      <div className={reference ? 'fk-stage has-ref' : 'fk-stage'}>
-        <div className="demo-canvas" ref={wrapRef}>
-          <canvas
-            ref={canvasRef}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            onPointerCancel={onPointerUp}
-            className="fk"
-            aria-label={`${robot.name}, posed by forward kinematics`}
-            role="img"
-          />
-          <dl className="fk-stats">
-            <div>
-              <dt>Links posed</dt>
-              <dd>{readout.links} <span className="muted">of {robot.links.length}</span></dd>
-            </div>
-            <div>
-              <dt>Joints driven</dt>
-              <dd>{joints.length}</dd>
-            </div>
-            <div>
-              <dt>Left hand, world</dt>
-              <dd>{readout.hand.map((v) => v.toFixed(2)).join(', ')} <span className="muted">m</span></dd>
-            </div>
-            <div>
-              <dt>Pose</dt>
-              <dd className="muted">{readout.pose}</dd>
-            </div>
-          </dl>
-        </div>
-        {reference && (
-          <ReferenceVideo
-            videoId={reference.id}
-            title={reference.title}
-            credit={reference.credit}
-            playing={playing}
-            speed={speed}
-            resetKey={resetKey}
-            rate={reference.rate}
-            onPlayingChange={setPlaying}
-          />
-        )}
+      <div className="demo-canvas" ref={wrapRef}>
+        <canvas
+          ref={canvasRef}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+          className="fk"
+          aria-label={`${robot.name}, posed by forward kinematics`}
+          role="img"
+        />
       </div>
-      <p className="demo-hint">
-        Drag the robot to orbit it. Move any slider to take over and pose it by hand; the sliders are the
-        robot&apos;s own joints, read from its URDF with their real limits.
-      </p>
 
+      <dl className="demo-readout">
+        <div>
+          <dt>Links posed</dt>
+          <dd>{readout.links} <span className="muted">of {robot.links.length}</span></dd>
+        </div>
+        <div>
+          <dt>Joints driven</dt>
+          <dd>{joints.length}</dd>
+        </div>
+        <div>
+          <dt>Left hand, world</dt>
+          <dd>{readout.hand.map((v) => v.toFixed(2)).join(', ')} <span className="muted">m</span></dd>
+        </div>
+        <div>
+          <dt>Pose</dt>
+          <dd className="muted">{readout.pose}</dd>
+        </div>
+      </dl>
+
+      <div className="demo-controls">
+        <label>
+          Zoom
+          <input
+            type="range" min="1.3" max="4" step="0.1" value={distance}
+            onChange={(e) => setDistance(Number(e.target.value))}
+          />
+        </label>
+        <label>
+          <input type="checkbox" checked={showFrames} onChange={(e) => setShowFrames(e.target.checked)} />
+          Link frames
+        </label>
+      </div>
 
       <div className="fk-joints">
         <div className="segmented" role="group" aria-label="Joint group">
@@ -377,6 +355,15 @@ export default function FkDemo() {
           ))}
         </div>
       </div>
+      <p className="demo-hint">
+        Drag the robot to orbit it. Move any slider to take over and pose it by hand; the sliders are the
+        robot&apos;s own joints, read from its URDF with their real limits.
+      </p>
+      {reference && (
+        <p className="demo-hint fk-ref">
+          Reference: <a href={`https://www.youtube.com/shorts/${reference.id}`} target="_blank" rel="noreferrer">{reference.title}</a>, {reference.credit} on YouTube
+        </p>
+      )}
     </div>
   );
 }

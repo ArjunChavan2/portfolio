@@ -6,9 +6,10 @@ import resume from './resume.json';
 import SLUGS from './slugs.json';
 import { asset } from '../site';
 import { endMonth } from '../dates';
+import { slugify } from '../slugify';
 
 const DETAILS = {
-  'A* Path Planner and Robotics Runtime': {
+  'A* Path Planning and MBot Navigation': {
     category: 'Robotics',
     summary:
       "Robot middleware first, then the planner on top: a **ROS-style robotics runtime** written from scratch, with pub/sub topics and services over a TCP and JSON gateway, driving an **A* planner** on occupancy grids. Its open set is a hand-written **binary min-heap**.",
@@ -21,7 +22,7 @@ const DETAILS = {
     },
     links: [{ label: 'Source on GitHub', href: 'https://github.com/ArjunChavan2/A-Star-Path-Planning' }],
   },
-  'Forward Kinematics for URDF Robots': {
+  'Forward and Inverse Kinematics for URDF Robots': {
     category: 'Robotics',
     summary:
       "URDF in, moving robot out. A from-scratch **URDF parser** and **forward kinematics** solver place every link, and pub/sub nodes stream the poses to a live viewer. The demo below runs a port of the code on the project's 26-joint dual-arm robot.",
@@ -162,8 +163,6 @@ const SITE_ONLY = [
     skills: ['Full Stack', 'Web Scraping', 'Calendar API'],
   },
 ];
-
-const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 // org reads "Python, TCP, JSON, EECS 367": tech stack first, context (course, event, team) last.
 const CONTEXT = /EECS|TartanHacks|MHacks|Team|Project$/;
